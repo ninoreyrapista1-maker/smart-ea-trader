@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>Smart EA Trader</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#0b1220;color:#eef3fb}
+*{box-sizing:border-box}body{margin:0;padding:20px;max-width:760px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin:8px 0 22px}
+h1{font-size:24px;margin:0}small,.muted{color:#9aa9bd}.pill{border:1px solid #46546a;border-radius:99px;padding:6px 10px;font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:#141f30;border:1px solid #27364c;border-radius:16px;padding:16px;margin-bottom:12px}
+.k{color:#9aa9bd;font-size:13px}.v{font-size:24px;font-weight:700;margin-top:6px}
+label{display:block;font-size:13px;color:#b8c5d7;margin:12px 0 6px}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #3a4a62;background:#0c1625;color:#fff;font-size:16px}
+button{border:0;border-radius:11px;padding:13px 16px;font-weight:700;background:#d9a441;color:#17120a;width:100%;font-size:15px;margin-top:12px}
+button.secondary{background:#26364d;color:#eaf1fb}.warn{color:#f3c46d;font-size:13px;line-height:1.5}
+.row{display:flex;gap:10px}.row>*{flex:1}
+</style></head><body>
+<header><div><h1>Smart EA Trader</h1><small>MT5 companion dashboard</small></div><span class="pill" id="status">NOT CONNECTED</span></header>
+<div class="card"><div class="warn">Exness forex demo profile. Starter preview: this app is not connected to a broker or VPS yet. It cannot place trades. Never enter your MT5 password here.</div></div>
+<div class="grid">
+ <div class="card"><div class="k">Balance</div><div class="v" id="balance">—</div></div>
+ <div class="card"><div class="k">Equity</div><div class="v" id="equity">—</div></div>
+ <div class="card"><div class="k">Floating P/L</div><div class="v" id="pnl">—</div></div>
+ <div class="card"><div class="k">Open positions</div><div class="v" id="positions">—</div></div>
+</div>
+<div class="card"><h3>EA settings</h3>
+<label for="symbols">Symbols (broker names may have suffixes)</label><input id="symbols" value="EURUSD,GBPUSD,USDJPY,AUDUSD,NZDUSD,USDCAD,USDCHF">
+<label for="lotmode">Lot sizing</label><select id="lotmode"><option value="manual">Manual</option><option value="risk">Risk-based</option></select>
+<div class="row"><div><label for="lots">Manual lots</label><input id="lots" type="number" min="0.01" step="0.01" value="0.01"></div>
+<div><label for="risk">Risk per trade (%)</label><input id="risk" type="number" min="0.1" max="2" step="0.1" value="1"></div></div>
+<div class="row"><div><label for="daily">Daily loss limit (%)</label><input id="daily" type="number" min="0.5" max="5" step="0.5" value="3"></div>
+<div><label for="maxpos">Max positions / symbol</label><input id="maxpos" type="number" min="1" max="5" value="1"></div></div>
+<button id="save">Save settings on this phone</button><button class="secondary" id="export">Export settings JSON</button>
+<p class="muted" id="saved" aria-live="polite">Settings are stored locally in this browser only.</p></div>
+<div class="card"><h3>Connection plan</h3><p class="muted">The finished system needs a Windows VPS running MT5 + the EA, and a secured API service. This app will then read account status and send permitted controls to that service.</p></div>
+<script>
+const ids=['symbols','lotmode','lots','risk','daily','maxpos'];
+function settings(){let o={};ids.forEach(id=>o[id]=document.getElementById(id).value);return o}
+function load(){try{let o=JSON.parse(localStorage.getItem('settings')||'{}');ids.forEach(id=>{if(o[id]!==undefined)document.getElementById(id).value=o[id]})}catch(e){}}
+document.getElementById('save').onclick=()=>{localStorage.setItem('settings',JSON.stringify(settings()));document.getElementById('saved').textContent='Saved on this phone at '+new Date().toLocaleTimeString()};
+document.getElementById('export').onclick=()=>{let b=new Blob([JSON.stringify(settings(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='smart-ea-settings.json';a.click();URL.revokeObjectURL(a.href)};
+load();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>

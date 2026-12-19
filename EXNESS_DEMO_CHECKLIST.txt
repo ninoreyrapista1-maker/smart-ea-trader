@@ -1,0 +1,45 @@
+SMART EA TRADER — EXNESS FOREX PREPARATION
+Version 2.1 — demo preparation guide
+
+YOUR SELECTED BASELINE
+Broker: Exness
+Account: Demo, nominal balance $500
+Markets: Forex only
+Symbols to try: EURUSD, GBPUSD, USDJPY, AUDUSD, NZDUSD, USDCAD, USDCHF
+Timeframe: M15
+Signal: EMA 9 / EMA 21 crossover
+Risk mode: Risk-based, 1% per trade (initial test setting)
+Manual lot mode: available; start with the broker's minimum volume
+Stop loss / take profit: enabled
+Maximum positions: 1 per symbol
+Daily loss threshold: 3%
+
+IMPORTANT LIMITATIONS
+- This is an experimental starter strategy, not a proven profitable system.
+- The current EA blocks new entries after its calculated daily loss threshold; it does not automatically close existing positions.
+- It does not yet communicate with the Android dashboard.
+- The Android dashboard is a local prototype. It cannot place trades, read account data, or control the EA yet.
+- The project contains MQL5 source, not a compiled EX5 file or Android APK.
+- EAs run in MT5 desktop on Windows or a compatible Windows VPS, not inside MT5 Android.
+- Broker symbols may have suffixes/prefixes. Use the exact names shown in Exness MT5 Market Watch.
+- Risk-based lot sizing is only an estimate based on symbol tick specifications and stop distance. Verify the resulting volume and potential loss in Strategy Tester and demo.
+
+WHAT YOU CAN DO NOW ON ANDROID
+1. Open Exness MT5 and sign in to your demo account.
+2. Open Quotes / Market Watch and search each listed forex pair.
+3. Add the pairs your account actually offers to Quotes.
+4. Record the exact symbol spelling, including any suffix.
+5. Do not send passwords, investor passwords, one-time codes, or account numbers here.
+6. Keep demo trading only until the EA has been compiled, tested, and monitored.
+
+WHEN YOU HAVE WINDOWS ACCESS
+1. Install MT5 from Exness and sign in to the demo account.
+2. Open MetaEditor (F4).
+3. Copy SmartEAStarter.mq5 into MQL5/Experts and compile.
+4. Run Strategy Tester before attaching it to a live chart.
+5. Attach to a demo chart, set exact broker symbol names, and enable Algo Trading.
+6. Monitor Experts and Journal logs; verify every trade's volume, SL, TP, and margin.
+7. Forward-test on demo over a meaningful sample before considering any live use.
+
+APP INSTALLATION NOTE
+The app folder is a progressive web app prototype, not an APK. Once hosted on an HTTPS site, open it in Android Chrome and use the browser menu > Add to Home screen. The current prototype stores settings locally on the phone only.
