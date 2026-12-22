@@ -1,36 +1,167 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1220"><title>Smart EA Trader</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart EA Trader</title>
 <style>
-:root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#0b1220;color:#edf3fc}*{box-sizing:border-box}body{margin:0 auto;padding:18px;max-width:820px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 18px}h1{font-size:23px;margin:0}h2{font-size:17px;margin:0 0 14px}h3{font-size:15px;margin:0 0 10px}.sub,.muted,.hint{color:#9aabc1}.sub{font-size:13px}.pill{font-size:11px;letter-spacing:.5px;border:1px solid #56647a;border-radius:30px;padding:7px 10px;white-space:nowrap}.card{background:#141f30;border:1px solid #293950;border-radius:16px;padding:16px;margin:12px 0}.notice{font-size:13px;line-height:1.55;color:#f0cf88}.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:#0d1726;border:1px solid #26364b;border-radius:12px;padding:13px}.k{font-size:12px;color:#9aabc1}.v{font-size:22px;font-weight:750;margin-top:5px}.hint{font-size:12px;margin-top:4px}.trade-empty{color:#9aabc1;font-size:13px;padding:12px;background:#0d1726;border-radius:10px}.switchrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.switch{position:relative;width:54px;height:30px;flex:none}.switch input{opacity:0;width:0;height:0}.track{position:absolute;inset:0;background:#46546a;border-radius:30px;transition:.2s}.track:before{content:"";position:absolute;width:22px;height:22px;left:4px;top:4px;background:white;border-radius:50%;transition:.2s}.switch input:checked+.track{background:#16865b}.switch input:checked+.track:before{transform:translateX(24px)}label{display:block;font-size:12px;color:#b9c7d9;margin:12px 0 6px}input[type=number],select{width:100%;padding:11px;border-radius:10px;border:1px solid #3a4b63;background:#0b1625;color:#fff;font-size:15px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.markets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.market{display:flex;align-items:center;gap:8px;background:#0d1726;padding:10px;border-radius:10px;font-size:13px}.market input{accent-color:#d9a441;width:17px;height:17px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}button{border:0;border-radius:10px;padding:12px;font-weight:700;background:#d9a441;color:#17120a;font-size:14px}button.secondary{background:#2a3a51;color:#edf3fc}.statusline{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #26364b;font-size:13px}.statusline:last-child{border:0}.good{color:#8ed5b5}@media(max-width:420px){body{padding:13px}.v{font-size:20px}}
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#edf3fc;font-family:Arial,sans-serif;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+h1{font-size:25px;margin:8px 0}
+.sub{color:#91a3bd;font-size:13px}
+.card{background:#151f30;border:1px solid #29374c;border-radius:13px;padding:17px;margin:15px 0}
+h2{font-size:17px;margin:0 0 15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.metric{background:#202d40;border-radius:9px;padding:13px}
+.metric small{color:#9cacc3}
+.metric strong{display:block;font-size:20px;margin-top:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #29374c}
+input,select{background:#0b1220;color:white;border:1px solid #40516a;border-radius:7px;padding:9px;max-width:145px}
+input[type=checkbox]{width:20px;height:20px;accent-color:#28c98a}
+button{background:#198b68;color:white;border:0;border-radius:8px;padding:12px 18px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.status{display:inline-block;padding:7px 11px;border-radius:20px;background:#26394c;font-size:12px}
+.warning{color:#ffc66d;font-size:13px;line-height:1.6}
+.green{color:#45d6a0}
+footer{color:#8799b2;font-size:12px;line-height:1.6;margin:20px 0}
 </style>
 </head>
 <body>
-<header><div><h1>Smart EA Trader</h1><div class="sub">MT5 companion dashboard</div></div><span class="pill">NOT CONNECTED</span></header>
-<section class="card"><div class="notice"><strong>Demo development preview.</strong> This dashboard is not connected to Exness, MT5, or a VPS. It cannot place, manage, or close trades. Never enter your MT5 password here.</div></section>
-<section class="card"><div class="switchrow"><div><h2 style="margin:0 0 4px">Auto Trading</h2><div class="sub" id="autoLabel">OFF · Dashboard preview only</div></div><label class="switch" aria-label="Auto Trading preview"><input id="auto" type="checkbox"><span class="track"></span></label></div><div class="hint">Turning this switch on only changes this phone's preview setting. It does not start the EA.</div></section>
-<section class="card"><h2>Account overview</h2><div class="grid"><div class="metric"><div class="k">Balance</div><div class="v">—</div><div class="hint">Waiting for MT5</div></div><div class="metric"><div class="k">Equity</div><div class="v">—</div><div class="hint">Waiting for MT5</div></div><div class="metric"><div class="k">Floating P/L</div><div class="v">—</div><div class="hint">No live data</div></div><div class="metric"><div class="k">Open trades</div><div class="v">—</div><div class="hint">No live data</div></div></div></section>
-<section class="card"><h2>Open Trades</h2><div class="trade-empty">No connected MT5 data. Open positions will appear here after a secure connection is built.</div></section>
-<section class="card"><h2>Trade History</h2><div class="trade-empty">Trade history is not available yet. Completed demo trades will appear here after connection.</div></section>
-<section class="card"><h2>EA settings</h2><h3>Markets enabled for demo testing</h3><div class="markets" id="markets">
-<label class="market"><input type="checkbox" value="EURUSDm" checked>EURUSDm</label><label class="market"><input type="checkbox" value="GBPUSDm" checked>GBPUSDm</label><label class="market"><input type="checkbox" value="USDJPYm" checked>USDJPYm</label><label class="market"><input type="checkbox" value="AUDUSDm" checked>AUDUSDm</label><label class="market"><input type="checkbox" value="NZDUSDm" checked>NZDUSDm</label><label class="market"><input type="checkbox" value="USDCADm" checked>USDCADm</label><label class="market"><input type="checkbox" value="USDCHFm" checked>USDCHFm</label><label class="market"><input type="checkbox" value="XAUUSDm" checked>XAUUSDm (Gold)</label>
-</div><div class="hint">All eight are selected for the demo plan. Confirm exact symbol names in Exness MT5; suffixes can vary by account.</div>
-<div class="fields"><div><label for="lotmode">Lot sizing</label><select id="lotmode"><option value="manual">Manual</option><option value="risk">Risk-based</option></select></div><div><label for="lots">Manual lots</label><input id="lots" type="number" min="0.01" step="0.01" value="0.01"></div><div><label for="risk">Risk per trade (%)</label><input id="risk" type="number" min="0.1" max="2" step="0.1" value="1"></div><div><label for="daily">Daily loss limit (%)</label><input id="daily" type="number" min="0.5" max="5" step="0.5" value="3"></div><div><label for="maxopen">Maximum open trades overall</label><input id="maxopen" type="number" min="1" max="3" value="3"></div><div><label for="maxsymbol">Maximum trades per symbol</label><input id="maxsymbol" type="number" min="1" max="1" value="1"></div><div><label for="goldrisk">XAUUSD risk (%)</label><input id="goldrisk" type="number" min="0.1" max="0.5" step="0.1" value="0.5"></div></div>
-<div class="actions"><button id="save">Save settings on this phone</button><button class="secondary" id="export">Export settings JSON</button></div><p class="hint" id="saved" aria-live="polite">Settings are stored locally in this browser only.</p></section>
-<section class="card"><h2>Safety rules planned for the EA</h2><ul class="sub" style="line-height:1.7;padding-left:20px"><li>Stop opening new trades after the 3% daily loss limit is reached.</li><li>Maximum 3 open positions overall and 1 per symbol.</li><li>Check available margin before sending an order.</li><li>Attach stop-loss and take-profit to each entry.</li><li>Use a separate, lower 0.5% risk setting for XAUUSD during demo testing.</li></ul><div class="hint">These controls are design settings only until implemented, compiled, and tested in desktop MT5. A daily loss stop does not automatically close existing positions.</div></section>
-<section class="card"><h2>Connection status</h2><div class="statusline"><span>MT5 / Exness</span><strong>NOT CONNECTED</strong></div><p class="sub">A secure connection still needs a Windows computer or Windows VPS running desktop MT5 and the EA, plus a protected bridge service. MT5 Android cannot run custom Expert Advisors.</p></section>
-<footer class="hint" style="text-align:center;padding:10px 0 22px">Smart EA Trader · Demo preview · No real trading connection</footer>
+
+<header>
+<div>
+<h1>SMART EA TRADER</h1>
+<div class="sub">Exness MT5 Companion Dashboard</div>
+</div>
+<span class="status" id="connection">BRIDGE NOT VERIFIED</span>
+</header>
+
+<section class="card">
+<h2>Account Mode</h2>
+<div class="row">
+<label for="mode">Select account</label>
+<select id="mode">
+<option value="DEMO">DEMO ACCOUNT</option>
+<option value="REAL">REAL ACCOUNT</option>
+</select>
+</div>
+<p class="warning" id="modeWarning">Demo mode selected. Live trading is not enabled.</p>
+</section>
+
+<section class="card">
+<h2>Trading Controls</h2>
+<div class="row">
+<label for="auto">Automatic Trading</label>
+<input type="checkbox" id="auto">
+</div>
+<div class="row">
+<label for="gold">Gold — XAUUSDm</label>
+<input type="checkbox" id="gold" checked>
+</div>
+<div class="row">
+<label for="btc">Bitcoin — BTCUSDm</label>
+<input type="checkbox" id="btc" checked>
+</div>
+<p class="warning">Automatic trading is not connected. Switching this setting does not place orders.</p>
+</section>
+
+<section class="card">
+<h2>Risk Management</h2>
+<div class="row">
+<label for="risk">Risk per trade (%)</label>
+<input id="risk" type="number" min="0.1" max="0.5" step="0.1" value="0.5">
+</div>
+<div class="row">
+<label for="daily">Daily loss limit (%)</label>
+<input id="daily" type="number" min="0.5" max="2" step="0.5" value="1">
+</div>
+<div class="row">
+<label for="sl">Stop Loss (points)</label>
+<input id="sl" type="number" min="1" value="500">
+</div>
+<div class="row">
+<label for="tp">Take Profit (points)</label>
+<input id="tp" type="number" min="1" value="1000">
+</div>
+<div class="row">
+<label for="trades">Maximum open trades</label>
+<input id="trades" type="number" min="1" max="2" value="2">
+</div>
+<button id="save">Save Dashboard Settings</button>
+<span id="saved" class="sub"></span>
+</section>
+
+<section class="card">
+<h2>Account Overview</h2>
+<div class="grid">
+<div class="metric"><small>Balance</small><strong id="balance">Not connected</strong></div>
+<div class="metric"><small>Equity</small><strong id="equity">Not connected</strong></div>
+<div class="metric"><small>Floating P/L</small><strong id="pnl">Not connected</strong></div>
+<div class="metric"><small>Open Trades</small><strong id="positions">Not connected</strong></div>
+</div>
+<p class="warning">Account figures will appear after verified MT5 bridge integration.</p>
+</section>
+
+<section class="card">
+<h2>Trading Signals</h2>
+<div class="sub">No verified trading signals received.</div>
+<div class="row"><span>Gold XAUUSDm</span><span>Waiting for MT5</span></div>
+<div class="row"><span>Bitcoin BTCUSDm</span><span>Waiting for MT5</span></div>
+</section>
+
+<section class="card">
+<h2>Connection Safety</h2>
+<div class="row"><span>MT5 Bridge</span><span>Not verified</span></div>
+<div class="row"><span>Trading execution</span><span>Disabled</span></div>
+<div class="row"><span>Real account authorization</span><span>Locked</span></div>
+<p class="warning">This dashboard is an interface only. It does not send trading commands or connect to MT5 yet.</p>
+</section>
+
+<footer>
+Smart EA Trader · Dashboard Version 2.0<br>
+Settings are saved locally in this browser. They are not yet synchronized with MT5.
+</footer>
+
 <script>
-const fields=['lotmode','lots','risk','daily','maxopen','maxsymbol','goldrisk'];
-const auto=document.getElementById('auto');
-function collect(){const s={};fields.forEach(id=>s[id]=document.getElementById(id).value);s.symbols=[...document.querySelectorAll('#markets input:checked')].map(x=>x.value);s.autoTradingPreview=auto.checked;return s}
-function apply(s){fields.forEach(id=>{if(s[id]!==undefined)document.getElementById(id).value=s[id]});if(Array.isArray(s.symbols))document.querySelectorAll('#markets input').forEach(x=>x.checked=s.symbols.includes(x.value));auto.checked=!!s.autoTradingPreview;updateAuto()}
-function updateAuto(){document.getElementById('autoLabel').textContent=(auto.checked?'ON':'OFF')+' · Dashboard preview only'}
-auto.addEventListener('change',updateAuto);
-try{const saved=JSON.parse(localStorage.getItem('smartEASettings')||'null');if(saved)apply(saved)}catch(e){}
-document.getElementById('save').addEventListener('click',()=>{localStorage.setItem('smartEASettings',JSON.stringify(collect()));document.getElementById('saved').textContent='Saved on this phone at '+new Date().toLocaleTimeString()});
-document.getElementById('export').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(collect(),null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='smart-ea-settings.json';a.click();URL.revokeObjectURL(url)});
+const ids=["mode","auto","gold","btc","risk","daily","sl","tp","trades"];
+
+function saveSettings(){
+  const settings={};
+  ids.forEach(id=>{
+    const el=document.getElementById(id);
+    settings[id]=el.type==="checkbox"?el.checked:el.value;
+  });
+  localStorage.setItem("smartEASettings",JSON.stringify(settings));
+  document.getElementById("saved").textContent="Saved locally";
+}
+
+function loadSettings(){
+  try{
+    const settings=JSON.parse(localStorage.getItem("smartEASettings")||"{}");
+    ids.forEach(id=>{
+      if(settings[id]!==undefined){
+        const el=document.getElementById(id);
+        if(el.type==="checkbox")el.checked=settings[id];
+        else el.value=settings[id];
+      }
+    });
+  }catch(e){}
+  updateMode();
+}
+
+function updateMode(){
+  const real=document.getElementById("mode").value==="REAL";
+  document.getElementById("modeWarning").textContent=real
+    ?"REAL MODE SELECTED — LOCKED. No live trading is authorized."
+    :"Demo mode selected. Live trading is not enabled.";
+  document.getElementById("modeWarning").style.color=real?"#ffb66b":"#45d6a0";
+}
+
+document.getElementById("mode").addEventListener("change",updateMode);
+document.getElementById("save").addEventListener("click",saveSettings);
+loadSettings();
 </script>
-</body></html>
+</body>
+</html>
